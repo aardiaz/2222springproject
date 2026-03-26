@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>signup</title>
+
+	<!-- Font Icon -->
+	<link rel="stylesheet" href="/fonts/material-icon/css/material-design-iconic-font.min.css">
+
+	<!-- Main css -->
+	<link rel="stylesheet" href="/css/style1.css">
+</head>
+
+<body>
+
+	<div class="container-fluid">
+
+		<!-- Sign up form -->
+		<section class="signup">
+			<div class="container">
+				<div class="signup-content">
+					<div class="signup-form">
+						<h2 class="form-title">Sign up</h2>
+						<form action="/users/register" method="POST" class="register-form" id="register-form">
+							<div class="form-group">
+								<label for="name"><i class="zmdi zmdi-account material-icons-name"></i></label>
+								<input type="text" th:field="*{firstName}" id="name" placeholder="Your Name" />
+							</div>
+
+
+
+							<div class="form-group">
+								<label for="name"><i class="zmdi zmdi-account material-icons-name"></i></label>
+								<input type="text" name="lastName" id="name" placeholder="Your Name" />
+							</div>
+
+							<div class="form-group">
+								<label for="name"><i class="zmdi zmdi-account material-icons-name"></i></label>
+
+							</div>
+
+
+							<div class="form-group">
+								<label for="email"><i class="zmdi zmdi-email"></i></label>
+								<input type="email" name="email" id="email" placeholder="Your Email" />
+							</div>
+							<div class="form-group">
+								<label for="pass"><i class="zmdi zmdi-lock"></i></label>
+								<input type="password" name="pass" id="pass" placeholder="Password" />
+							</div>
+							<div class="form-group">
+								<label for="re-pass"><i class="zmdi zmdi-lock-outline"></i></label>
+								<input type="password" name="re_pass" id="re_pass" placeholder="Repeat your password" />
+							</div>
+							<div class="form-group">
+								<input type="checkbox" name="agree-term" id="agree-term" class="agree-term" />
+								<label for="agree-term" class="label-agree-term"><span><span></span></span>I agree all
+									statements in <a href="#" class="term-service">Terms of service</a></label>
+							</div>
+							<div class="form-group form-button">
+								<input type="submit" name="signup" id="signup" class="form-submit" value="Register" />
+							</div>
+						</form>
+					</div>
+					<div class="signup-image">
+						<figure><img src="images/signup-image.jpg" alt="sing up image"></figure>
+						<a href="#" class="signup-image-link">I am already member</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+	</div>
+
+
+
+	<h1>Signup Form</h1>
+	<hr>
+
+	<form action="/users/register" method="post" th:object="${user}">
+
+		<div>
+			<label for="username">FirstName:</label>
+			<input type="text" id="username" th:field="*{firstName}">
+
+			<span th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}">
+
+			</span>
+
+		</div>
+
+		<br>
+
+		<div>
+			<label for="username">LastName:</label>
+			<input type="text" id="username" th:field="*{lastName}">
+			<span th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
+		</div>
+
+		<br>
+
+		<inputdiv>
+			<label for="username">Gender:</label>
+
+			<th:block th:each="g : ${genders}">
+				<input type="radio" th:field="*{gender}" th:value="${g}"> [[${g}]]
+			</th:block>
+			</div>
+
+			<br>
+
+			<div>
+				<label for="username">About:</label>
+				<textarea th:field="*{about}" rows="4" cols="30"></textarea>
+			</div>
+
+			<br>
+
+			<div>
+				<label for="username">Email:</label>
+				<input type="email" id="username" th:field="*{email}" required>
+			</div>
+
+			<br>
+
+			<div>
+				<label for="username">Username:</label>
+				<input type="text" id="username" th:field="*{userName}" required>
+			</div>
+
+			<br>
+
+			<div>
+				<label for="password">Password:</label>
+				<input type="password" id="password" th:field="*{password}" required>
+			</div>
+			<div>
+				<button type="submit">Signup</button>
+			</div>
+
+
+			<a href="/users/login">Already have an account? Login here</a>
+
+</body>
+
+</html>

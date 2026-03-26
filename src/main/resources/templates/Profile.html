@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>profile</title>
+</head>
+<body>
+	
+	<th:block th:include="Header.html"></th:block>
+	
+		<div class="container-fluid">
+	
+			<div class="card">
+	
+				<div class="card-header text-center bg-primary text-white">
+					<h4> User Profile </h4>
+				</div>
+	
+				<div class="card-body">
+					
+					<div class="row m-2">
+						<div class="col-4">FirstName</div>
+						<div class="col-6">
+							 [[${session.activeuser.firstName}]]
+						</div>
+					</div>
+	
+	
+					<div class="row m-2">
+						<div class="col-4">LastName</div>
+						<div class="col-6">
+							[[${session.activeuser.lastName}]]
+						</div>
+					</div>
+	
+	
+					<div class="row m-2">
+						<div class="col-4">UserName</div>
+						<div class="col-6">
+							
+							[[${session.activeuser.userName}]]
+							
+						</div>
+					</div>
+	
+				</div>
+	
+				<div class="card-footer text-center bg-warning">copyright@2026</div>
+	
+			</div>
+	
+		</div>
+
+</body>
+</html>

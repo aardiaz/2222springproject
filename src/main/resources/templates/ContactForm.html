@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>contact</title>
+</head>
+<body>
+
+	<th:block th:include="Header.html"></th:block>
+	
+		<div class="container-fluid">
+	
+			<div class="card">
+	
+				<div class="card-header text-center bg-primary text-white">
+					<h4>Contact Details</h4>
+				</div>
+	
+				<div class="card-body">
+					
+					<form action="/contact" method="post">
+	
+					<div class="row m-2">
+						<div class="col-4">To Email</div>
+						<div class="col-6">
+							<input type="text" name="toEmail" placeholder="Enter Email" class="form-control">
+						</div>
+					</div>
+	
+	
+					<div class="row m-2">
+						<div class="col-4">Subject</div>
+						<div class="col-6">
+							<input type="text" name="subject" placeholder="subject" class="form-control">
+						</div>
+					</div>
+	
+	
+					<div class="row m-2">
+						<div class="col-4">Message</div>
+						<div class="col-6">
+							
+							<textarea rows="5" name="message" class="form-control" ></textarea> 
+						</div>
+					</div>
+	
+					<div class="row m-2">
+						<div class="col-4"></div>
+						<div class="col-6">
+							<input type="submit" value="Send" class="btn btn-success">
+						</div>
+					</div>
+					
+					</form>
+	
+				</div>
+	
+				<div class="card-footer text-center bg-warning">copyright@2026</div>
+	
+			</div>
+	
+		</div>
+	
+</body>
+</html>

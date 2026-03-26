@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>departmentlist</title>
+</head>
+
+<body>
+	
+	<th:block th:include="Header.html"></th:block>
+
+	<div class="container-fluid">
+
+		<div class="card">
+
+			<div class="card-header text-center bg-primary text-white">
+				<h4>Department List</h4>
+			</div>
+
+			<div class="card-body">
+
+				<table class="table table-striped">
+
+					<thead>
+						<tr>
+							<th>Department Name</th>
+							<th>Department Head(HoD)</th>
+							<th>Department Phone</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+
+					<tbody>
+
+						<tr th:each="dept : ${dList}">
+							<td>[[${dept.deptName}]]</td>
+							<td>[[${dept.deptHead}]]</td>
+							<td>[[${dept.deptPhone}]]</td>
+							<td>
+								<a th:href="@{/department/edit(id=${dept.deptId})}"><input type="submit" value="Edit" class="btn btn-success"> </a>
+								<a th:href="@{/department/delete(id=${dept.deptId})}"><input type="submit" value="Delete" class="btn btn-danger"> </a>
+							</td>
+						</tr>
+
+					</tbody>
+
+				</table>
+
+			</div>
+
+			<div class="card-footer text-center bg-warning">copyright@2026</div>
+
+		</div>
+	</div>
+
+</body>
+
+</html>

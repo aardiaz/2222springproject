@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>department-edit</title>
+</head>
+<body>
+	
+	<th:block th:include="Header.html"></th:block>
+	
+	<div class="container-fluid">
+	
+			<div class="card">
+	
+				<div class="card-header text-center bg-primary text-white">
+					<h4>Department Edit Form</h4>
+				</div>
+	
+				<div class="card-body">
+					
+					<form action="/department/update" method="post" th:object="${department}"  >
+	
+					<div class="row m-2">
+						<div class="col-4">Department Name</div>
+						<div class="col-6">
+							<input type="text" th:field="*{deptName}" placeholder="Enter Department Name" class="form-control">
+						</div>
+					</div>
+	
+	
+					<div class="row m-2">
+						<div class="col-4">Department Head(HoD)</div>
+						<div class="col-6">
+							<input type="text" th:field="*{deptHead}" placeholder="EnterHOD" class="form-control">
+						</div>
+					</div>
+	
+	
+					<div class="row m-2">
+						<div class="col-4">Department Phone</div>
+						<div class="col-6">
+							<input type="text" th:field="*{deptPhone}" placeholder="Enter Phone" class="form-control">
+						</div>
+					</div>
+	
+					<div class="row m-2">
+						<div class="col-4"></div>
+						<div class="col-6">
+							<input type="submit" value="Update Department" class="btn btn-success">
+						</div>
+					</div>
+					
+					   <input type="hidden" th:field="*{deptId}">
+					
+					</form>
+	
+				</div>
+	
+				<div class="card-footer text-center bg-warning">copyright@2026</div>
+	
+			</div>
+	
+		</div>
+	
+
+	   
+
+</body>
+</html>
